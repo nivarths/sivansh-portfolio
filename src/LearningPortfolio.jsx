@@ -215,7 +215,7 @@ export const LearningPortfolio = () => {
                         <div className="max-w-4xl mx-auto">
                             <SectionTitle>Design Alternatives</SectionTitle>
                             <p className="text-gray-300 text-center max-w-2xl mx-auto mb-10">
-                                We deliberately took two very different approaches: one that reduces harm by detecting a
+                                We took two very different approaches: one that reduces harm by detecting a
                                 disconnection quickly, and one that prevents the disconnection in the first place. Both were
                                 compared against the status quo of staff vigilance.
                             </p>
@@ -389,10 +389,10 @@ export const LearningPortfolio = () => {
                                     <p className="text-gray-300 text-sm">
                                         The economic analysis was tricky because there were far more factors than I expected.
                                         The calculations themselves were straightforward with Excel, but deciding what to include
-                                        was not. I pushed to account for OR delays and their cost, staffing and wages, equipment
+                                        was not. I tried to account for OR delays and their cost, staffing and wages, equipment
                                         pricing, OR schedules and annual case counts. Sometimes I couldn't find solid data and
                                         had to let an assumption go, but most of the time it made the model more defensible.
-                                        The sensitivity analysis taught me that not every assumption matters equally: OR delay
+                                        The sensitivity analysis taught me that not every assumption matters equally; OR delay
                                         cost drove almost everything, while equipment prices barely moved the result.
                                     </p>
                                 </Card>
@@ -411,7 +411,7 @@ export const LearningPortfolio = () => {
                                         In future engineering and consulting work I'll document my assumptions openly, test
                                         which ones drive the outcome, and present a recommendation alongside its limitations.
                                         This project also showed me the value of a team that can turn a pile of rough ideas into
-                                        two focused, very different alternatives that stakeholders can actually compare.
+                                        two focused and different alternatives that stakeholders can compare.
                                     </p>
                                 </Card>
                             </div>
