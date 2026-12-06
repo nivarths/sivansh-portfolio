@@ -20,7 +20,7 @@ const objectives = [
     { metric: "10% → <5%", text: "of transfers involving at least one line or tube removal, by Dec 2028" },
     { metric: "≥ 22 lines", text: "accommodated, compared with an 18-line reference, by Oct 2027" },
     { metric: "10 s → ≤ 7 s", text: "to access a line without disturbing the lines beside it, by Oct 2027" },
-    { metric: "≤ 5 min", text: "transfers with no added delays (baseline: 30-min delays in 67.3% of transfers), by Dec 2027" },
+    { metric: "≤ 5 min", text: "transfers with no added delays (baseline: 30-min delays in 67.3% of transfers), by Dec 2027", cite: 4 },
     { metric: "12 → ≤ 8 min", text: "spent managing patient lines per case, by Oct 2027" },
 ];
 
@@ -66,6 +66,23 @@ const Card = ({ children, className = "" }) => (
     <div className={`p-6 rounded-xl border border-white/10 bg-white/[0.02] hover:-translate-y-1 transition-all ${className}`}>
         {children}
     </div>
+);
+
+const references = [
+    "C. Andrew and M. Fitzsimons, “Intrahospital Patient Transport: Checklists, Adverse Events, and Other Considerations for the Anesthesia Professional,” APSF Newsletter, 2025.",
+    "A. Olufemi (Community Partner), “Stakeholder Design Review 2,” McMaster Children's Hospital, Nov. 5, 2026.",
+    "C. P. Childers and M. Maggard-Gibbons, “Understanding Costs of Care in the Operating Room,” JAMA Surgery, vol. 153, no. 4, p. e176233, 2018, doi: 10.1001/jamasurg.2017.6233.",
+    "P. Arora et al., “Delayed Transfer of Critically Ill Patients from Emergency Department to Intensive Care Unit,” Indian Journal of Critical Care Medicine, vol. 27, no. 8, pp. 580–582, 2023, doi: 10.5005/jp-journals-10071-24502.",
+    "J. Mhyre, N. Ward, T. M. Whited, and M. Anders, “Randomized Controlled Simulation Trial to Compare Transfer Procedures for Emergency Cesarean,” Journal of Obstetric, Gynecologic, & Neonatal Nursing, vol. 49, no. 3, pp. 272–282, 2020, doi: 10.1016/j.jogn.2020.01.006.",
+    "A. Boquet et al., “A Theoretical Model of Flow Disruptions for the Anesthesia Team During Cardiovascular Surgery,” Journal of Patient Safety, vol. 17, no. 6, 2017, doi: 10.1097/pts.0000000000000406.",
+    "M. Russo et al., “Preventing Inadvertent Drain Removal Using a Novel Catheter Securement Device,” Scientific Reports, vol. 13, no. 1, p. 16130, 2023, doi: 10.1038/s41598-023-37850-2.",
+    "M. Holmer, B. Olde, F. Sandberg, and L. Sörnmo, “Detection of Needle Dislodgement Using Extracorporeal Pressure Signals: A Feasibility Study,” ASAIO Journal, vol. 66, no. 4, pp. 454–462, 2020, doi: 10.1097/mat.0000000000001020.",
+];
+
+const Cite = ({ n }) => (
+    <sup className="ml-0.5">
+        <a href={`#ref-${n}`} className="text-blue-400 hover:text-blue-300 text-xs font-normal" aria-label={`Reference ${n}`}>[{n}]</a>
+    </sup>
 );
 
 const Tag = ({ children }) => (
@@ -138,20 +155,20 @@ export const LearningPortfolio = () => {
                                     During surgery a patient can be connected to IV lines, arterial lines, urinary catheters,
                                     breathing tubes and ECG leads. When the patient is moved on or off the OR table, these
                                     lines get snagged and pulled out. Each removal harms the patient and delays surgery while
-                                    staff restore the line. Today, prevention relies almost entirely on staff vigilance.
+                                    staff restore the line. Today, prevention relies almost entirely on staff vigilance.<Cite n={1} />
                                 </p>
                             </Card>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                                 <Card className="text-center">
-                                    <p className="text-3xl font-bold text-blue-500">~10%</p>
+                                    <p className="text-3xl font-bold text-blue-500">~10%<Cite n={1} /></p>
                                     <p className="text-sm text-gray-400">of transfers involve a line or tube removal</p>
                                 </Card>
                                 <Card className="text-center">
-                                    <p className="text-3xl font-bold text-blue-500">~15.9 min</p>
+                                    <p className="text-3xl font-bold text-blue-500">~15.9 min<Cite n={2} /></p>
                                     <p className="text-sm text-gray-400">average delay per removal event</p>
                                 </Card>
                                 <Card className="text-center">
-                                    <p className="text-3xl font-bold text-blue-500">$56/min</p>
+                                    <p className="text-3xl font-bold text-blue-500">$56/min<Cite n={3} /></p>
                                     <p className="text-sm text-gray-400">estimated cost of OR time</p>
                                 </Card>
                             </div>
@@ -165,7 +182,7 @@ export const LearningPortfolio = () => {
                                 {objectives.map((o) => (
                                     <Card key={o.metric}>
                                         <p className="text-xl font-bold text-blue-500 mb-1">{o.metric}</p>
-                                        <p className="text-sm text-gray-300">{o.text}</p>
+                                        <p className="text-sm text-gray-300">{o.text}{o.cite && <Cite n={o.cite} />}</p>
                                     </Card>
                                 ))}
                             </div>
@@ -213,7 +230,7 @@ export const LearningPortfolio = () => {
                                     Uses connection-status information from existing patient monitors. A microcontroller
                                     (e.g. ESP32) watches for loss of signal and triggers visual and audible alerts.
                                 </p>
-                                <p className="text-sm"><span className="text-blue-400 font-bold">Changed by feedback:</span> <span className="text-gray-300">the alert target was tightened from 10 seconds to 1 second after Dr. Olufemi told us 10 seconds was far too long in the OR.</span></p>
+                                <p className="text-sm"><span className="text-blue-400 font-bold">Changed by feedback:</span> <span className="text-gray-300">the alert target was tightened from 10 seconds to 1 second after Dr. Olufemi told us 10 seconds was far too long in the OR.</span><Cite n={2} /></p>
                             </Card>
 
                             <Card>
@@ -226,7 +243,7 @@ export const LearningPortfolio = () => {
                                     Lines are routed through a central Y clip with a stopper, then onto independent reels that
                                     behave like a retractable leash, giving slack instead of letting the line pull tight.
                                 </p>
-                                <p className="text-sm"><span className="text-blue-400 font-bold">Changed by feedback:</span> <span className="text-gray-300">a Y shape to bring in lines from the upper and lower body, better line accessibility, and leaving out unsuitable tubing such as the airway.</span></p>
+                                <p className="text-sm"><span className="text-blue-400 font-bold">Changed by feedback:</span> <span className="text-gray-300">a Y shape to bring in lines from the upper and lower body, better line accessibility, and leaving out unsuitable tubing such as the airway.</span><Cite n={2} /></p>
                             </Card>
                         </div>
                     </RevealOnScroll>
@@ -242,17 +259,17 @@ export const LearningPortfolio = () => {
                                 <Card>
                                     <h3 className="text-lg font-bold mb-3">Mock transfer simulation</h3>
                                     <ul className="text-sm text-gray-300 space-y-2">
-                                        <li><span className="text-blue-400 font-bold">4:00</span> routine transfer (both designs)</li>
+                                        <li><span className="text-blue-400 font-bold">4:00</span> routine transfer (both designs)<Cite n={5} /></li>
                                         <li><span className="text-blue-400 font-bold">4:00</span> with Design 2 when the patient moves past the initial slack, since the reel pays out more line</li>
-                                        <li><span className="text-blue-400 font-bold">4:37</span> with Design 2 if a reel jams and is cleared</li>
+                                        <li><span className="text-blue-400 font-bold">4:37</span> with Design 2 if a reel jams and is cleared<Cite n={6} /></li>
                                         <li><span className="text-blue-400 font-bold">≥ 14:00</span> with Design 1 when a line is pulled, because it alerts staff but the line still has to be restored</li>
                                     </ul>
                                 </Card>
                                 <Card>
                                     <h3 className="text-lg font-bold mb-3">Supporting evidence</h3>
                                     <ul className="text-sm text-gray-300 space-y-2">
-                                        <li>Coiled catheter securement resisted <span className="text-blue-400 font-bold">79 N</span> versus 19 N for linear fixation, suggesting a slack-based design resists removal.</li>
-                                        <li>Published detection systems take 12–17 s to detect a dislodgement, so meeting a 1 s alert is still unproven for Design 1.</li>
+                                        <li>Coiled catheter securement resisted <span className="text-blue-400 font-bold">79 N</span> versus 19 N for linear fixation, suggesting a slack-based design resists removal.<Cite n={7} /></li>
+                                        <li>Published detection systems take 12–17 s to detect a dislodgement, so meeting a 1 s alert is still unproven for Design 1.<Cite n={8} /></li>
                                     </ul>
                                 </Card>
                             </div>
@@ -278,7 +295,7 @@ export const LearningPortfolio = () => {
                                     </tbody>
                                 </table>
                                 <p className="text-xs text-gray-400 mt-3">
-                                    Avoided OR delay is the biggest driver for both designs. Design 2's NPW stayed positive and
+                                    Avoided OR delay (valued at ~$56.30 per OR minute<Cite n={3} />) is the biggest driver for both designs. Design 2's NPW stayed positive and
                                     above Design 1's across every value tested in the sensitivity analysis.
                                 </p>
                             </Card>
@@ -411,6 +428,25 @@ export const LearningPortfolio = () => {
                             </div>
                         </div>
                     </RevealOnScroll>
+                </section>
+
+                {/* References */}
+                <section id="references" className="py-16 px-4">
+                    <div className="max-w-3xl mx-auto">
+                        <h2 className="text-2xl font-bold mb-6 text-center">References</h2>
+                        <ol className="space-y-3 text-xs text-gray-400">
+                            {references.map((r, i) => (
+                                <li key={i} id={`ref-${i + 1}`} className="flex gap-2 scroll-mt-20">
+                                    <span className="text-blue-400 shrink-0">[{i + 1}]</span>
+                                    <span>{r}</span>
+                                </li>
+                            ))}
+                        </ol>
+                        <p className="text-xs text-gray-500 mt-6">
+                            Design figures are from our Team 23 poster. All project content was produced by Team 23 for
+                            IBEHS 4P03 at McMaster University, Fall 2026.
+                        </p>
+                    </div>
                 </section>
             </main>
 
