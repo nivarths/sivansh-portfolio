@@ -27,10 +27,10 @@ const objectives = [
 const journey = [
     { stage: "Milestone 0", title: "Forming the team", text: "Set roles, expectations and a conflict plan for a five-person team. I took on submitting our documents." },
     { stage: "Milestone 1", title: "Diagnosing the problem", text: "Interviewed our Community Partner, wrote the problem statement and aim statements, and built a QFD, a Gantt chart and a Lean Canvas to frame the opportunity." },
-    { stage: "Milestone 2", title: "Two very different alternatives", text: "Developed an electronic alert system and a mechanical wire management system, then built the first economic model comparing both against the status quo." },
+    { stage: "Milestone 2", title: "Two different alternatives", text: "Developed an electronic alert system and a mechanical wire management system, then built the first economic model comparing both against the status quo." },
     { stage: "Design Review 2", title: "Community Partner feedback", text: "Dr. Olufemi told us a 10-second alert was far too slow (target became 1 second), suggested a Y-shaped clip to route lines from the upper and lower body, and flagged the airway as a line to leave out." },
-    { stage: "Consulting Report", title: "Evidence and a decision", text: "Ran process simulations and benchmarks, finished the economic and sensitivity analysis, and recommended Design 2 with a staged implementation plan." },
-    { stage: "Poster", title: "Telling the story", text: "Condensed the whole project into one stakeholder-facing poster for the December showcase." },
+    { stage: "Consulting Report", title: "Evidence and decision-making", text: "Ran process simulations and benchmarks, finished the economic and sensitivity analysis, and recommended Design 2 with a staged implementation plan." },
+    { stage: "Poster", title: "Presenting the solution", text: "Condensed the whole project into one stakeholder-facing poster for the December showcase." },
 ];
 
 const econRows = [
