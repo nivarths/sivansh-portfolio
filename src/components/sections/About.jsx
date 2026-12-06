@@ -16,7 +16,7 @@ export const About = () => {
 
                 <div className="rounded-xl p-1 border-white/10 border hover:-translate-y-1 transition-all">
                     <p className="text-gray-300 mb-6 text-center">
-                        I am a fourth year Electrical and Biomedical Engineering student at McMaster University. With a strong interest in both hardware and software 
+                        I am an Electrical and Biomedical Engineering student at McMaster University. With a strong interest in both hardware and software 
                         systems, I’ve been actively learning new skills and building projects that apply core engineering principles to bring my ideas to life. 
                         I’m currently seeking internship opportunities for Fall 2025 where I can further develop my technical skills in a hands-on and collaborative 
                         environment. I created this personal portfolio website to showcase my projects, experiences, and technical background. This portfolio is built 
